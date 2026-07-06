@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sami Kings | Full Stack Developer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #050505;
+            --accent: #39ff14;
+            --fire-light: #ffdd99;
+            --fire-mid: #ff9933;
+            --fire-deep: #ff5500;
+            --text: #ffffff;
+            --glass: rgba(15, 15, 15, 0.9);
+        }
+
+        body {
+            background: radial-gradient(circle at bottom, #2b1a0a 0%, #050505 60%, #000000 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ✅ SUPER SLOW, SMALL FIRE SPARKS */
+        .fire-particle {
+            position: fixed;
+            bottom: -10px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, var(--fire-light) 30%, var(--fire-mid) 60%, transparent 75%);
+            box-shadow: 0 0 10px 3px var(--fire-deep), 0 0 20px 6px rgba(255, 153, 51, 0.3);
+            pointer-events: none;
+            animation: riseFire linear infinite;
+            z-index: 0;
+            filter: blur(0.5px);
+        }
+
+        @keyframes riseFire {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 1; transform: translateY(-20px) scale(0.4) rotate(10deg); }
+            50% { opacity: 0.85; transform: translateY(-200px) scale(0.6) rotate(40deg); }
+            85% { opacity: 0.6; transform: translateY(-380px) scale(0.7) rotate(80deg); }
+            100% { transform: translateY(-550px) scale(0.2) rotate(120deg); opacity: 0; }
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-heading {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            color: var(--text);
+            min-height: 5rem;
+        }
+
+        .accent { color: var(--accent); }
+
+        .sub-text {
+            font-size: 1.3rem;
+            color: #cccccc;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeIn 1.2s ease forwards 3.5s;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeIn 1.2s ease forwards 4s;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .services-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card, .project-card, .contact-form, .stat-card {
+            background: rgba(20, 20, 20, 0.7);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(8px);
+        }
+
+        .service-card h3, .project-link, .stat-number { color: var(--accent); }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .tech-tag {
+            background: rgba(57, 255, 20, 0.1);
+            color: var(--accent);
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number { font-size: 2.5rem; font-weight: 700; }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem;
+            text-align: center;
+            color: #aaaaaa;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ✅ NEW ANIMATED MENU: NO SINGLE BOX! Items come one by one with fire glow */
+        .side-float-container {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+            pointer-events: none;
+        }
+
+        .float-toggle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 0 35px rgba(57, 255, 20, 0.75);
+            transition: all 0.2s ease;
+            pointer-events: auto;
+        }
+
+        /* Individual menu items — hidden by default */
+        .float-item {
+            padding: 0.9rem 1.4rem;
+            background: rgba(15, 15, 15, 0.9);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            opacity: 0;
+            transform: translateX(50px) scale(0.8);
+            transition: all 0.4s ease;
+            pointer-events: auto;
+            backdrop-filter: blur(12px);
+            position: relative;
+            overflow: visible;
+        }
+
+        /* Fire glow around each item */
+        .float-item::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50px;
+            background: linear-gradient(45deg, var(--fire-deep), var(--fire-mid), var(--fire-light), var(--fire-deep));
+            background-size: 300% 300%;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.4s ease;
+            animation: fireGlow 3s linear infinite;
+        }
+
+        @keyframes fireGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .float-item a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .float-item i { color: var(--accent); width: 24px; text-align: center; }
+
+        /* Show items one by one when active */
+        .menu-open .float-item:nth-child(1) {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            transition-delay: 0s;
+        }
+        .menu-open .float-item:nth-child(2) {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            transition-delay: 0.12s;
+        }
+        .menu-open .float-item:nth-child(3) {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            transition-delay: 0.24s;
+        }
+        .menu-open .float-item:nth-child(4) {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            transition-delay: 0.36s;
+        }
+        .menu-open .float-item:nth-child(5) {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            transition-delay: 0.48s;
+        }
+
+        /* Activate fire glow on hover */
+        .float-item:hover::before { opacity: 0.7; }
+        .float-item:hover { transform: translateX(-5px); }
+
+        @media (max-width: 768px) {
+            .main-heading { font-size: 2.2rem; }
+            .side-float-container { right: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background fire sparks -->
+    <script>
+        function makeFireParticle() {
+            const p = document.createElement('div');
+            p.classList.add('fire-particle');
+            const size = Math.random() * 4 + 2;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 11000);
+        }
+        setInterval(makeFireParticle, 80);
+    </script>
+
+    <!-- ✅ NEW MENU: No single box, items appear one by one -->
+    <div class="side-float-container" id="menuContainer">
+        <button class="float-toggle" id="floatToggle"><i class="fas fa-bars"></i></button>
+        
+        <div class="float-item">
+            <a href="#home"><i class="fas fa-home"></i> Home</a>
+        </div>
+        <div class="float-item">
+            <a href="#services"><i class="fas fa-cog"></i> Services</a>
+        </div>
+        <div class="float-item">
+            <a href="#projects"><i class="fas fa-folder"></i> Projects</a>
+        </div>
+        <div class="float-item">
+            <a href="#tech"><i class="fas fa-code"></i> Tech Stack</a>
+        </div>
+        <div class="float-item">
+            <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        </div>
+    </div>
+
+    <!-- Page content -->
+    <section id="home" class="hero">
+        <h1 class="main-heading" id="typeHeading"></h1>
+        <p class="sub-text">Building modern websites and powerful applications from scratch. Clean code, responsive design, full-stack solutions — exactly what you need.</p>
+        <div class="buttons">
+            <a href="#projects" class="btn btn-primary">See My Work</a>
+            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2 class="section-title">What I Can Do For You</h2>
+        <div class="services-grid">
+            <div class="service-card"><h3>Custom Web Development</h3><p>Fast, responsive websites built exactly to your needs.</p></div>
+            <div class="service-card"><h3>UI/UX Design</h3><p>Clean, modern, easy-to-use professional designs.</p></div>
+            <div class="service-card"><h3>Full Stack Solutions</h3><p>Complete frontend, backend and database systems.</p></div>
+            <div class="service-card"><h3>Bug Fixes & Upgrades</h3><p>Fix issues or add new features to your site.</p></div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card"><h3>Personal Portfolio</h3><p>Professional portfolio built from scratch.</p><a href="#" class="project-link">View Live <i class="fas fa-external-link-alt"></i></a></div>
+            <div class="project-card"><h3>WalletPro Lite</h3><p>Simple income and expense tracker.</p><a href="#" class="project-link">View Live <i class="fas fa-external-link-alt"></i></a></div>
+            <div class="project-card"><h3>Business Landing Page</h3><p>High-converting page for businesses.</p><a href="#" class="project-link">View Live <i class="fas fa-external-link-alt"></i></a></div>
+        </div>
+    </section>
+
+    <section id="tech" class="tech">
+        <h2 class="section-title">Technologies I Use</h2>
+        <div class="tech-grid">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Java</span>
+            <span class="tech-tag">Git & GitHub</span>
+        </div>
+    </section>
+
+    <section class="stats">
+        <h2 class="section-title">My Progress</h2>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-number">5+</div><p>Projects Done</p></div>
+            <div class="stat-card"><div class="stat-number">3+</div><p>Years Learning</p></div>
+            <div class="stat-card"><div class="stat-number">7</div><p>Skills Mastered</p></div>
+            <div class="stat-card"><div class="stat-number">100%</div><p>Commitment</p></div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">Let's Work Together</h2>
+        <form class="contact-form">
+            <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+            <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+            <div class="form-group"><textarea rows="4" placeholder="Your project..." required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Send Message</button>
+        </form>
+    </section>
+
+    <footer><p>&copy; 2026 Sami Kings. All rights reserved.</p></footer>
+
+    <script>
+        // Typing effect
+        const typeText = "Hi, I'm <span class='accent'>Sami Kings</span> — Full Stack Developer";
+        const heading = document.getElementById('typeHeading');
+        let pos = 0;
+        function type() {
+            if (pos < typeText.length) {
+                heading.innerHTML = typeText.substring(0, pos+1);
+                pos++;
+                setTimeout(type, 95);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', type);
+
+        // ✅ NEW MENU LOGIC: Toggle items one by one
+        const toggle = document.getElementById('floatToggle');
+        const menuContainer = document.getElementById('menuContainer');
+
+        toggle.addEventListener('click', e => {
+            e.stopPropagation();
+            menuContainer.classList.toggle('menu-open');
+            toggle.innerHTML = menuContainer.classList.contains('menu-open') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close menu when clicking a link or outside
+        document.querySelectorAll('.float-item a').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+                menuContainer.classList.remove('menu-open');
+                toggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        document.addEventListener('click', () => {
+            menuContainer.classList.remove('menu-open');
+            toggle.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+    </script>
+</body>
+</html>
